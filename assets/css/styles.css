@@ -370,13 +370,8 @@ button {
 
 .experience__content.experience__active {
   display: block;
-  animation: fadeIn 0.1s ease;
 }
 
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(5px); }
-  to { opacity: 1; transform: translateY(0); }
-}
 
 .experience__data {
   display: grid;
@@ -607,10 +602,57 @@ button {
 }
 
 .certifications__language-img {
-  width: 200px;
+  width: 300px;
   height: auto;
   border-radius: var(--border-radius-md);
   flex-shrink: 0;
+  transition: all var(--transition-slow) var(--transition-smooth);
+  cursor: pointer;
+  position: relative;
+  z-index: 1;
+}
+
+.certifications__language-img:hover {
+  transform: translateY(-15px) scale(1.08);
+  box-shadow: 
+    0 20px 40px rgba(0, 0, 0, 0.15),
+    0 10px 20px rgba(0, 0, 0, 0.1),
+    0 0 0 1px rgba(102, 126, 234, 0.2);
+  z-index: 10;
+}
+
+.certifications__language-img::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, 
+    rgba(102, 126, 234, 0.1) 0%, 
+    transparent 50%);
+  border-radius: var(--border-radius-md);
+  opacity: 0;
+  transition: opacity var(--transition-slow) ease;
+  pointer-events: none;
+}
+
+.certifications__language-img:hover::before {
+  opacity: 1;
+}
+
+/* Add a subtle pulse animation on hover */
+.certifications__language-img:hover {
+  animation: certificateFloat 2s ease-in-out infinite;
+}
+
+@keyframes certificateFloat {
+  0%, 100% {
+    transform: translateY(-15px) scale(1.08);
+  }
+  50% {
+    transform: translateY(-18px) scale(1.08);
+  }
 }
 
 .certifications__language-info {
@@ -1289,8 +1331,8 @@ body:not(.using-mouse) .cursor {
   }
 
   .about__img-photo {
-    width: 200px;
-    height: 200px;
+    width: 250px;
+    height: 250px;
   }
 
   .about__info {
@@ -1321,7 +1363,7 @@ body:not(.using-mouse) .cursor {
   }
 
   .certifications__language-img {
-    width: 150px;
+    width: 250px;
   }
 
   .contact__container {
@@ -2083,8 +2125,8 @@ body:not(.using-mouse) .cursor {
 }
 
 .about__img-photo {
-  width: 300px;
-  height: 300px;
+  width: 380px;
+  height: 380px;
   border-radius: var(--border-radius-xl);
   object-fit: cover;
   box-shadow: var(--shadow-xl);
@@ -2102,34 +2144,147 @@ body:not(.using-mouse) .cursor {
   line-height: 1.8;
 }
 
-.about__info {
+/*==================== ABOUT QUOTE ====================*/
+.about__quote {
+  position: relative;
+  margin-bottom: var(--space-lg);
+  padding: var(--space-lg) var(--space-md);
+  background: linear-gradient(135deg, 
+    rgba(102, 126, 234, 0.05) 0%, 
+    rgba(102, 126, 234, 0.02) 100%);
+  border-left: 3px solid var(--first-color);
+  border-radius: var(--border-radius-md);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+.quote__clipper {
   display: flex;
-  justify-content: space-evenly;
-  margin-bottom: var(--space-xl);
-  gap: var(--space-sm);
+  align-items: center;
+  gap: var(--space-3xs);
+  margin-bottom: var(--space-sm);
+  padding: var(--space-3xs) var(--space-2xs);
+  background: rgba(102, 126, 234, 0.1);
+  border-radius: var(--border-radius-sm);
+  border: 1px solid rgba(102, 126, 234, 0.2);
+  width: fit-content;
 }
 
-.about__info-item {
-  text-align: center;
-}
-
-.about__info-title {
-  font-size: var(--h2-font-size);
-  font-weight: var(--font-bold);
+.quote__clipper-icon {
+  font-size: 0.875rem;
   color: var(--first-color);
-  display: block;
 }
 
-.about__info-name {
+.quote__clipper-text {
   font-size: var(--smaller-font-size);
+  color: var(--first-color);
+  font-style: italic;
+  font-weight: var(--font-medium);
+}
+
+.quote__content {
+  position: relative;
+  z-index: 2;
+}
+
+.quote__text {
+  font-size: clamp(1rem, 2vw, 1.125rem);
+  line-height: 1.6;
+  color: var(--text-color);
+  font-style: italic;
+  margin-bottom: var(--space-md);
+  position: relative;
+  font-weight: var(--font-medium);
+}
+
+.quote__author {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-3xs);
+}
+
+.quote__author-name {
+  font-size: var(--small-font-size);
+  font-weight: var(--font-semi-bold);
+  color: var(--title-color);
+}
+
+.quote__author-title {
+  font-size: var(--smaller-font-size);
+  color: var(--text-color-light);
+  font-style: normal;
+}
+
+.quote__decoration {
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  z-index: 1;
+}
+
+.quote__mark {
+  font-size: 3rem;
+  color: var(--first-color);
+  opacity: 0.25;
+  font-family: serif;
+  line-height: 1;
+  font-weight: var(--font-bold);
+}
+
+/* Light theme adjustments */
+.light-theme .about__quote {
+  background: linear-gradient(135deg, 
+    rgba(102, 126, 234, 0.08) 0%, 
+    rgba(102, 126, 234, 0.03) 100%);
+  border: 1px solid rgba(102, 126, 234, 0.1);
+  box-shadow: 0 8px 32px rgba(102, 126, 234, 0.1);
+}
+
+.light-theme .quote__text {
+  color: var(--text-color);
+}
+
+.light-theme .quote__author-name {
+  color: var(--title-color);
+}
+
+.light-theme .quote__author-title {
   color: var(--text-color-light);
 }
 
-.about__buttons {
-  display: flex;
-  gap: var(--space-sm);
-  justify-content: center;
-  flex-wrap: wrap;
+/* Responsive design */
+@media screen and (max-width: 768px) {
+  .about__quote {
+    padding: var(--space-md) var(--space-sm);
+    margin-bottom: var(--space-md);
+  }
+  
+  .quote__text {
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  
+  .quote__mark {
+    font-size: 2.5rem;
+    top: -5px;
+    left: -5px;
+  }
+}
+
+@media screen and (max-width: 576px) {
+  .about__quote {
+    padding: var(--space-sm) var(--space-2xs);
+  }
+  
+  .quote__text {
+    font-size: 0.9rem;
+  }
+  
+  .quote__mark {
+    font-size: 2rem;
+  }
 }
 
 /*==================== SKILLS ====================*/

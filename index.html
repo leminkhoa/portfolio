@@ -40,6 +40,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     
+    <!-- Unicons CSS -->
+    <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.8/css/line.css">
+    
     <!-- Fallback fonts to prevent layout shift -->
     <style>
       body {
@@ -232,16 +235,16 @@
                         </p>
                         <div class="home__info">
                             <div class="home__info-item">
-                                <span class="home__info-number">8+</span>
+                                <span class="home__info-number">8</span>
                                 <span class="home__info-text">Years Experience</span>
                             </div>
                             <div class="home__info-item">
-                                <span class="home__info-number">50+</span>
-                                <span class="home__info-text">Projects Completed</span>
+                                <span class="home__info-number">6+</span>
+                                <span class="home__info-text">Data Projects Completed</span>
                             </div>
                             <div class="home__info-item">
-                                <span class="home__info-number">3</span>
-                                <span class="home__info-text">Companies</span>
+                                <span class="home__info-number">6</span>
+                                <span class="home__info-text">Years Experience in Data</span>
                             </div>
                         </div>
                         <a href="#contact" class="button button--flex">
@@ -278,24 +281,30 @@
 
                 <div class="about__data">
                     <p class="about__description">
-                        Senior Data Engineer with extensive experience in building scalable data platforms, 
-                        implementing data quality frameworks, and leading technical teams. Passionate about 
-                        applying software engineering principles to data engineering and creating innovative 
-                        solutions for complex data challenges.
+                        A lifelong learner with 8 years of professional experience, I'm passionate about reshaping the data engineering 
+                        landscape by blending best practices, technical excellence, and just the right amount of nerdy curiosity. 
+                        As a Senior Data Engineer, I specialize in building scalable data platforms, implementing data quality 
+                        frameworks, and leading technical teams. I believe that smart systems, clean code, and a healthy dose of 
+                        curiosity are the recipe for real team success, and I'm dedicated to applying software engineering 
+                        principles to create innovative solutions for complex data challenges.
                     </p>
 
-                    <div class="about__info">
-                        <div class="about__info-item">
-                            <span class="about__info-title">8+</span>
-                            <span class="about__info-name">Years <br> Experience</span>
+                    <div class="about__quote">
+                        <div class="quote__clipper">
+                            <i class="uil uil-paperclip quote__clipper-icon"></i>
+                            <span class="quote__clipper-text">My favourite quote</span>
                         </div>
-                        <div class="about__info-item">
-                            <span class="about__info-title">50+</span>
-                            <span class="about__info-name">Completed <br> Projects</span>
+                        <div class="quote__content">
+                            <div class="quote__text">
+                                "Once the storm is over, you won't remember how you made it through, how you managed to survive. You won't even be sure, whether the storm is really over. But one thing is certain. When you come out of the storm, you won't be the same person who walked in. That's what this storm's all about."
+                            </div>
+                            <div class="quote__author">
+                                <span class="quote__author-name">Haruki Murakami</span>
+                                <span class="quote__author-title">Japanese Author</span>
+                            </div>
                         </div>
-                        <div class="about__info-item">
-                            <span class="about__info-title">3</span>
-                            <span class="about__info-name">Companies <br> Worked</span>
+                        <div class="quote__decoration">
+                            <div class="quote__mark">"</div>
                         </div>
                     </div>
 
@@ -520,7 +529,7 @@
                 <!-- Business Intelligence -->
                 <div class="skills__content skills__open">
                     <div class="skills__header">
-                        <i class="uil uil-chart-pie skills__icon"></i>
+                        <i class="uil uil-chart-line skills__icon"></i>
                         <div>
                             <h1 class="skills__title">Business Intelligence</h1>
                             <span class="skills__subtitle">5+ years experience</span>
@@ -553,6 +562,34 @@
                             </div>
                             <div class="skills__bar">
                                 <span class="skills__percentage skills__advanced"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ETL -->
+                <div class="skills__content skills__open">
+                    <div class="skills__header">
+                        <i class="uil uil-data-sharing skills__icon"></i>
+                        <div>
+                            <h1 class="skills__title">ETL</h1>
+                            <span class="skills__subtitle">6+ years experience</span>
+                        </div>
+                        <i class="uil uil-angle-down skills__arrow"></i>
+                    </div>
+
+                    <div class="skills__list grid">
+                        <div class="skills__data">
+                            <div class="skills__titles">
+                                <div class="skills__name-container">
+                                    <img src="https://www.tech-logo.com/static/images/icons/apachespark/apache-spark.svg" 
+                                         alt="Apache Spark" class="skills__icon-img" width="24" height="24">
+                                    <h3 class="skills__name">Apache Spark</h3>
+                                </div>
+                                <span class="skills__level">Expert</span>
+                            </div>
+                            <div class="skills__bar">
+                                <span class="skills__percentage skills__expert"></span>
                             </div>
                         </div>
                     </div>
@@ -600,11 +637,10 @@
                                 </div>
                                 <div class="experience__description">
                                     <ul>
-                                        <li>Lead data platform architecture and implementation</li>
-                                        <li>Built data quality service with Great Expectations</li>
-                                        <li>Optimized legacy code performance through ThreadPool and materialized strategies</li>
-                                        <li>Applied software engineering principles to data engineering</li>
-                                        <li>Mentored team members and enforced coding standards</li>
+                                        <li><strong>Leadership:</strong> Lead & support team on code and design reviews as well as enforced coding standards and best practices. Design data solution for discussion with stakeholders.</li>
+                                        <li><strong>Data Quality:</strong> Built data quality service with Great Expectations for better data control. Advocated for data contracts as essential steps towards implementing data mesh architecture.</li>
+                                        <li><strong>Optimization:</strong> Improved legacy code performance (ThreadPool, materialized strategies, partitioning, Spark SQL tuning…).</li>
+                                        <li><strong>Best practices:</strong> Applied software engineering principles to data engineering, including unit & integration testing. Built centralized code structures (common libraries and CLI tools for internal usage) and automated process through CI/CD integration (Databricks Asset Bundles / Terraform).</li>
                                     </ul>
                                 </div>
                             </div>
@@ -629,7 +665,6 @@
                                     <ul>
                                         <li>Led data engineering initiatives and analytics projects</li>
                                         <li>Developed data pipelines and ETL processes</li>
-                                        <li>Created interactive dashboards and reports</li>
                                         <li>Collaborated with cross-functional teams</li>
                                     </ul>
                                 </div>
@@ -654,9 +689,11 @@
                                 </div>
                                 <div class="experience__description">
                                     <ul>
-                                        <li>Analyzed sales performance and efficiency metrics</li>
-                                        <li>Developed reporting dashboards for management</li>
-                                        <li>Identified optimization opportunities</li>
+                                        <li>Designed and built a BI report system serving 3,000 users including sales agent, regional managers
+                                            and head of Sales Department</li>
+                                        <li>Prepare ad hoc analysis to answer business questions and propose taken actions</li>
+                                        <li>Analyze, forecast sales performance and propose bonus scheme to reward and motivate sales force (agents
+                                            and managers)</li>
                                         <li>Supported strategic decision-making processes</li>
                                     </ul>
                                 </div>
@@ -683,7 +720,6 @@
                                     <ul>
                                         <li>Conducted audience research and analysis</li>
                                         <li>Developed insights for mobile advertising</li>
-                                        <li>Created data-driven recommendations</li>
                                         <li>Collaborated with marketing teams</li>
                                     </ul>
                                 </div>
