@@ -352,7 +352,7 @@ button {
 
 .experience__content.experience__active {
   display: block;
-  animation: fadeIn 0.5s ease;
+  animation: fadeIn 0.2s ease;
 }
 
 @keyframes fadeIn {
@@ -437,6 +437,26 @@ button {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: var(--space-md);
+}
+
+/* Training courses - 2 per row for bigger images */
+.certifications__section:nth-child(2) .certifications__grid {
+  grid-template-columns: repeat(2, 1fr);
+  max-width: 100%;
+  margin: 0;
+  gap: var(--space-sm);
+}
+
+/* Bigger training course images for better visibility */
+.certifications__section:nth-child(2) .certifications__img {
+  width: 300px;
+  height: 300px;
+  object-fit: contain;
+}
+
+/* Remove padding from training course items */
+.certifications__section:nth-child(2) .certifications__item {
+  padding: var(--space-sm);
 }
 
 .certifications__item {
@@ -1109,6 +1129,12 @@ body:not(.using-mouse) .cursor {
 
   .certifications__grid {
     grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  }
+
+  /* Training courses responsive - 1 per row on mobile */
+  .certifications__section:nth-child(2) .certifications__grid {
+    grid-template-columns: 1fr;
+    max-width: 100%;
   }
 
   .certifications__language {
@@ -2144,9 +2170,9 @@ body:not(.using-mouse) .cursor {
   border: 1px solid rgba(255,255,255,0.1);
   border-radius: var(--border-radius-md);
   cursor: pointer;
-  transition: all var(--transition-base) var(--transition-smooth);
+  transition: all var(--transition-fast) var(--transition-smooth);
   display: flex;
   align-items: center;
   gap: var(--space-2xs);
-  min-height: 44
+  min-height: 44px;
 }
