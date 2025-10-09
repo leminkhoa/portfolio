@@ -1730,6 +1730,23 @@ body:not(.using-mouse) .cursor {
 }
 
 /*==================== SKILLS ====================*/
+.skills__controls {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-lg);
+  flex-wrap: wrap;
+}
+
+.skills__control-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  font-size: var(--small-font-size);
+  padding: var(--space-2xs) var(--space-md);
+  min-height: 40px;
+}
+
 .skills__container {
   row-gap: var(--space-lg);
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -1807,28 +1824,32 @@ body:not(.using-mouse) .cursor {
 
 
 .skills__list {
-  /* 1. INITIAL STATE (CLOSED) */
-  max-height: 0; /* CRITICAL: Sets height to zero when closed */
-  overflow: hidden; /* CRITICAL: Hides content outside of max-height */
-  padding-top: 0; /* Initial zero padding */
-  
-  /* 2. TRANSITION */
-  /* CRITICAL: Allows a smooth animation */
-  transition: max-height 0.4s ease-in-out, padding-top 0.4s ease-in-out; 
+  overflow: hidden;
+  transition: max-height 0.4s ease-in-out, padding-top 0.4s ease-in-out;
+  max-height: 0;
+  padding-top: 0;
+}
+
+.skills__content.skills__open .skills__list {
+  max-height: 1000px !important;
+  padding-top: 1rem !important;
+}
+
+.skills__content.skills__close .skills__list {
+  max-height: 0 !important;
+  padding-top: 0 !important;
+}
+
+.skills__arrow {
+  transition: transform 0.3s ease;
 }
 
 .skills__content.skills__open .skills__arrow {
   transform: rotate(-180deg);
 }
 
-.skills__content.skills__open .skills__list {
-  /* 3. OPEN STATE */
-  max-height: 1000px; /* CRITICAL: A large value to ensure all content is visible */
-  padding-top: 1rem; /* Adjust to match your spacing variables */
-}
-
-.skills__content.skills__close .skills__list {
-  display: none;
+.skills__content.skills__close .skills__arrow {
+  transform: rotate(0deg);
 }
 
 .skills__data {

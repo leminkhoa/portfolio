@@ -31,7 +31,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <!--==================== SWIPER CSS ====================-->
-    <link rel="stylesheet" href="assets/css/swiper-bundle.min.css">
+    <!-- <link rel="stylesheet" href="assets/css/swiper-bundle.min.css"> -->
     
     <!--==================== CSS ====================-->
     <link rel="stylesheet" href="assets/css/styles.css">
@@ -214,6 +214,13 @@
         <section class="skills section" id="skills">
             <h2 class="section__title">Skills & Technologies</h2>
             <span class="section__subtitle">My technical expertise</span>
+
+            <div class="skills__controls">
+                <button class="button skills__control-btn" id="toggle-all-skills">
+                    <i class="uil uil-expand-arrows-alt" id="toggle-all-icon"></i> 
+                    <span id="toggle-all-text">Expand All</span>
+                </button>
+            </div>
 
             <div class="skills__container container grid">
                 <!-- Programming Languages -->

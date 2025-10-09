@@ -65,32 +65,59 @@
     }
     navLink.forEach(n => n.addEventListener('click', linkAction));
   
-    /*==================== SKILLS TOGGLE (multi-open) ====================*/
+    /*==================== SKILLS TOGGLE (unified system) ====================*/
     document.addEventListener('DOMContentLoaded', function() {
       const skillHeaders = document.querySelectorAll('.skills__header');
+      const allSkillContents = document.querySelectorAll('.skills__content');
+
+      // Central function to set all sections to a specific state
+      function setAllSectionsState(shouldBeOpen) {
+        allSkillContents.forEach(content => {
+          const header = content.querySelector('.skills__header');
+          
+          if (shouldBeOpen) {
+            content.classList.add('skills__open');
+            content.classList.remove('skills__close');
+            if (header) {
+              header.setAttribute('aria-expanded', 'true');
+            }
+          } else {
+            content.classList.remove('skills__open');
+            content.classList.add('skills__close');
+            if (header) {
+              header.setAttribute('aria-expanded', 'false');
+            }
+          }
+        });
+        
+        // Force a reflow to ensure CSS transitions work properly
+        allSkillContents.forEach(content => {
+          content.offsetHeight; // Trigger reflow
+        });
+      }
 
       // Function to toggle a single skill section
       function toggleSkill(header) {
-          // 'closest' finds the nearest ancestor with the class '.skills__content'.
           const content = header.closest('.skills__content');
           
           if (!content) return; 
 
-          // Toggles the 'skills__open' class and manages the 'skills__close' class.
-          // The presence of 'skills__open' controls the CSS animation.
           const isCurrentlyOpen = content.classList.contains('skills__open');
-
-          if (isCurrentlyOpen) {
-              // Close it
-              content.classList.remove('skills__open');
-              content.classList.add('skills__close');
-              header.setAttribute('aria-expanded', 'false');
-          } else {
-              // Open it
-              content.classList.add('skills__open');
-              content.classList.remove('skills__close');
-              header.setAttribute('aria-expanded', 'true');
+          
+          // Always control ALL sections using the central function
+          const setAllSectionsState = window.setAllSectionsState;
+          if (setAllSectionsState) {
+            setAllSectionsState(!isCurrentlyOpen);
+            console.log('Individual header clicked. Set all sections to:', !isCurrentlyOpen ? 'open' : 'closed');
           }
+
+          // Update the toggle all button state after individual toggle
+          setTimeout(() => {
+            const updateToggleButtonState = window.updateToggleButtonState;
+            if (updateToggleButtonState) {
+              updateToggleButtonState();
+            }
+          }, 100);
       }
 
       // Attach event handlers to every header
@@ -107,7 +134,6 @@
               header.setAttribute('aria-expanded', 'false');
           }
           
-          // CRITICAL FIX: Attach the individual toggle function (toggleSkill) to the click event.
           header.addEventListener('click', () => toggleSkill(header));
           
           // Handle keyboard accessibility
@@ -118,6 +144,67 @@
               }
           });
       });
+
+      // Make the central function globally accessible
+      window.setAllSectionsState = setAllSectionsState;
+    });
+
+    /*==================== SKILLS TOGGLE ALL ====================*/
+    document.addEventListener('DOMContentLoaded', function() {
+      const toggleAllBtn = document.getElementById('toggle-all-skills');
+      const toggleAllIcon = document.getElementById('toggle-all-icon');
+      const toggleAllText = document.getElementById('toggle-all-text');
+      const allSkillContents = document.querySelectorAll('.skills__content');
+
+      // Function to check if all sections are currently open
+      function areAllSectionsOpen() {
+        return Array.from(allSkillContents).every(content => 
+          content.classList.contains('skills__open') && 
+          !content.classList.contains('skills__close')
+        );
+      }
+
+      // Function to update button state based on current sections state
+      function updateToggleButtonState() {
+        const allOpen = areAllSectionsOpen();
+        
+        if (allOpen) {
+          // All are open, so button should show "Collapse All"
+          toggleAllIcon.className = 'uil uil-compress-arrows';
+          toggleAllText.textContent = 'Collapse All';
+        } else {
+          // Some or all are closed, so button should show "Expand All"
+          toggleAllIcon.className = 'uil uil-expand-arrows-alt';
+          toggleAllText.textContent = 'Expand All';
+        }
+      }
+
+      // Make function globally accessible
+      window.updateToggleButtonState = updateToggleButtonState;
+
+      // Function to toggle all skill sections using central function
+      function toggleAllSkills() {
+        const allOpen = areAllSectionsOpen();
+        console.log('Toggle all clicked. All sections open:', allOpen);
+        
+        // Use the central function to set all sections to the opposite state
+        const setAllSectionsState = window.setAllSectionsState;
+        if (setAllSectionsState) {
+          setAllSectionsState(!allOpen);
+          console.log('Set all sections to:', !allOpen ? 'open' : 'closed');
+        }
+        
+        // Update button state after toggling
+        setTimeout(updateToggleButtonState, 100);
+      }
+
+      // Add event listener
+      if (toggleAllBtn) {
+        toggleAllBtn.addEventListener('click', toggleAllSkills);
+      }
+
+      // Initialize button state
+      updateToggleButtonState();
     });
   
     /*==================== QUALIFICATION TABS ====================*/
