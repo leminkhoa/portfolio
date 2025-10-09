@@ -5,33 +5,33 @@ const DYNAMIC_CACHE = 'portfolio-dynamic-v1.0.0';
 
 // Resources to cache immediately
 const STATIC_ASSETS = [
-  '/',
-  '/index.html',
-  '/assets/css/styles.css',
-  '/assets/js/main.js',
-  '/assets/img/profiles/main.jpg',
-  '/assets/img/profiles/aboutme.jpg',
-  '/assets/img/profiles/avatar.jpg',
-  '/assets/pdf/[Khoa Le Minh] Resume.pdf',
+  './',
+  './index.html',
+  './assets/css/styles.css',
+  './assets/js/main.js',
+  './assets/img/profiles/main.jpg',
+  './assets/img/profiles/aboutme.jpg',
+  './assets/img/profiles/avatar.jpg',
+  './assets/pdf/[Khoa Le Minh] Resume.pdf',
   // Company logos
-  '/assets/img/companies/rackspace.jpg',
-  '/assets/img/companies/fpt.png',
-  '/assets/img/companies/homecredit.png',
-  '/assets/img/companies/adtima.png',
-  '/assets/img/companies/ipsos.svg',
+  './assets/img/companies/rackspace.jpg',
+  './assets/img/companies/fpt.png',
+  './assets/img/companies/homecredit.png',
+  './assets/img/companies/adtima.png',
+  './assets/img/companies/ipsos.svg',
   // Certification images
-  '/assets/img/badges/aws/CloudPractitionerFoundational.png',
-  '/assets/img/badges/databricks/DatabricksDEAssociate.png',
-  '/assets/img/badges/databricks/DatabricksDEProfessional.png',
+  './assets/img/badges/aws/CloudPractitionerFoundational.png',
+  './assets/img/badges/databricks/DatabricksDEAssociate.png',
+  './assets/img/badges/databricks/DatabricksDEProfessional.png',
   // Course images
-  '/assets/img/courses/udacity/UdacityDataScientist.png',
-  '/assets/img/courses/udacity/UdacityDE.png',
-  '/assets/img/courses/udacity/UdacityMLOps.png',
-  '/assets/img/courses/udacity/UdacityNLP.png',
-  '/assets/img/courses/udacity/UdacityCloudDeveloper.png',
-  '/assets/img/courses/udacity/UdacityFullStackWebDeveloper.png',
-  '/assets/img/courses/ttth/DataScienceCapstone.png',
-  '/assets/img/ielts/ielts-2019.png',
+  './assets/img/courses/udacity/UdacityDataScientist.png',
+  './assets/img/courses/udacity/UdacityDE.png',
+  './assets/img/courses/udacity/UdacityMLOps.png',
+  './assets/img/courses/udacity/UdacityNLP.png',
+  './assets/img/courses/udacity/UdacityCloudDeveloper.png',
+  './assets/img/courses/udacity/UdacityFullStackWebDeveloper.png',
+  './assets/img/courses/ttth/DataScienceCapstone.png',
+  './assets/img/ielts/ielts-2019.png',
   // External resources
   'https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap',
   'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css',
@@ -171,7 +171,7 @@ self.addEventListener('fetch', event => {
             
             // Return offline page for navigation requests
             if (request.mode === 'navigate') {
-              return caches.match('/index.html');
+              return caches.match('./index.html');
             }
             
             // Return a generic offline response for other requests

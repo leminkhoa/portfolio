@@ -599,7 +599,7 @@
           });
         } else {
           // Only register service worker in production
-          navigator.serviceWorker.register('/sw.js')
+          navigator.serviceWorker.register('./sw.js')
             .then(registration => {
               console.log('Service Worker registered successfully:', registration.scope);
               
@@ -616,6 +616,8 @@
             })
             .catch(error => {
               console.error('Service Worker registration failed:', error);
+              // Don't show error to user, just log it
+              console.log('Service Worker not available, continuing without offline support');
             });
         }
       });
