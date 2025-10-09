@@ -117,7 +117,7 @@
             if (updateToggleButtonState) {
               updateToggleButtonState();
             }
-          }, 100);
+          }, 50);
       }
 
       // Attach event handlers to every header
@@ -195,7 +195,7 @@
         }
         
         // Update button state after toggling
-        setTimeout(updateToggleButtonState, 100);
+        setTimeout(updateToggleButtonState, 50);
       }
 
       // Add event listener
@@ -452,7 +452,7 @@
             skillBar.style.width = '0%';
             setTimeout(() => {
               skillBar.style.width = width;
-            }, 200);
+            }, 100);
             skillsObserver.unobserve(entry.target);
           }
         });
@@ -641,7 +641,7 @@
         setTimeout(() => {
           el.style.opacity = '1';
           el.style.transform = 'translateY(0)';
-        }, index * 200);
+        }, index * 100);
       });
     });
   
@@ -739,7 +739,7 @@
         sr.reveal('.home__data, .home__img, .section__title, .section__subtitle', {delay: 200});
         sr.reveal('.home__social-icon', {interval: 200});
         sr.reveal('.about__img, .about__data', {delay: 400});
-        sr.reveal('.skills__content, .experience__data, .certifications__item', {interval: 200});
+        sr.reveal('.skills__content, .experience__data, .certifications__item', {interval: 100});
         sr.reveal('.contact__information, .contact__form', {delay: 400});
       }
     });

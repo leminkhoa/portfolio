@@ -13,6 +13,12 @@ const STATIC_ASSETS = [
   '/assets/img/profiles/aboutme.jpg',
   '/assets/img/profiles/avatar.jpg',
   '/assets/pdf/[Khoa Le Minh] Resume.pdf',
+  // Company logos
+  '/assets/img/companies/rackspace.jpg',
+  '/assets/img/companies/fpt.png',
+  '/assets/img/companies/homecredit.png',
+  '/assets/img/companies/adtima.png',
+  '/assets/img/companies/ipsos.svg',
   // Certification images
   '/assets/img/badges/aws/CloudPractitionerFoundational.png',
   '/assets/img/badges/databricks/DatabricksDEAssociate.png',
@@ -27,7 +33,22 @@ const STATIC_ASSETS = [
   'https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap',
   'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css',
   'https://cdn.jsdelivr.net/npm/typed.js@2.0.12',
-  'https://unpkg.com/scrollreveal@4.0.9/dist/scrollreveal.min.js'
+  'https://unpkg.com/scrollreveal@4.0.9/dist/scrollreveal.min.js',
+  // Skill icons from devicons
+  'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg',
+  'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/go/go-original.svg',
+  'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg',
+  'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-plain-wordmark.svg',
+  'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azure/azure-original.svg',
+  'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg',
+  'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/terraform/terraform-original.svg',
+  'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/ansible/ansible-original.svg',
+  // Company logos
+  'https://companieslogo.com/img/orig/databricks-c40eaf44.png?t=1720244494',
+  'https://companieslogo.com/img/orig/SNOW-35164165.png?t=1751096598',
+  // Business Intelligence icons
+  'https://raw.githubusercontent.com/microsoft/PowerBI-Icons/main/PNG/Power-BI.png',
+  'https://img.icons8.com/?size=100&id=9Kvi1p1F0tUo&format=png&color=000000'
 ];
 
 // Install event - cache static assets
