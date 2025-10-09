@@ -308,16 +308,11 @@
     const getCurrentTheme = () => document.body.classList.contains(darkTheme) ? 'dark' : 'light';
     const getCurrentIcon = () => themeButton.classList.contains(iconTheme) ? 'uil-moon' : 'uil-sun';
   
-    // We validate if the user previously chose a topic
-    if (selectedTheme) {
-      document.body.classList[selectedTheme === 'dark' ? 'add' : 'remove'](darkTheme);
-      if(themeButton) {
-        themeButton.classList[selectedIcon === 'uil-moon' ? 'add' : 'remove'](iconTheme);
-      }
-    } else {
-      // Default to light theme
-      document.body.classList.remove(darkTheme);
-      document.body.classList.add('light-theme');
+    // Always start with light theme for current session
+    document.body.classList.remove(darkTheme);
+    document.body.classList.add('light-theme');
+    if(themeButton) {
+      themeButton.classList.remove(iconTheme);
     }
   
     // Activate / deactivate the theme manually with the button

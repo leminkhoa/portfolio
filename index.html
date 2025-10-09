@@ -24,11 +24,56 @@
     <!--==================== FONTS ====================-->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Fallback fonts to prevent layout shift -->
+    <style>
+      body {
+        font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        font-weight: 400;
+        font-style: normal;
+      }
+      code, pre {
+        font-family: 'JetBrains Mono', 'Fira Code', 'Monaco', 'Consolas', monospace;
+      }
+    </style>
     
     <!--==================== ICONS ====================-->
-    <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.0/css/line.css">
+    <!-- Unicons CDN replaced due to font corruption issues -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Fallback for Unicons using Font Awesome equivalents -->
+    <style>
+      /* Icon fallbacks for Unicons to Font Awesome */
+      .uil-estate::before { content: "\f015"; font-family: "Font Awesome 6 Free"; font-weight: 900; }
+      .uil-user::before { content: "\f007"; font-family: "Font Awesome 6 Free"; font-weight: 900; }
+      .uil-file-alt::before { content: "\f15b"; font-family: "Font Awesome 6 Free"; font-weight: 900; }
+      .uil-briefcase-alt::before { content: "\f0b1"; font-family: "Font Awesome 6 Free"; font-weight: 900; }
+      .uil-award::before { content: "\f559"; font-family: "Font Awesome 6 Free"; font-weight: 900; }
+      .uil-message::before { content: "\f075"; font-family: "Font Awesome 6 Free"; font-weight: 900; }
+      .uil-times::before { content: "\f00d"; font-family: "Font Awesome 6 Free"; font-weight: 900; }
+      .uil-apps::before { content: "\f0c9"; font-family: "Font Awesome 6 Free"; font-weight: 900; }
+      .uil-moon::before { content: "\f186"; font-family: "Font Awesome 6 Free"; font-weight: 900; }
+      .uil-sun::before { content: "\f185"; font-family: "Font Awesome 6 Free"; font-weight: 900; }
+      .uil-linkedin-alt::before { content: "\f08c"; font-family: "Font Awesome 6 Brands"; font-weight: 400; }
+      .uil-github-alt::before { content: "\f09b"; font-family: "Font Awesome 6 Brands"; font-weight: 400; }
+      .uil-envelope::before { content: "\f0e0"; font-family: "Font Awesome 6 Free"; font-weight: 900; }
+      .uil-mouse-alt::before { content: "\f8cc"; font-family: "Font Awesome 6 Free"; font-weight: 900; }
+      .uil-arrow-down::before { content: "\f063"; font-family: "Font Awesome 6 Free"; font-weight: 900; }
+      .uil-download-alt::before { content: "\f019"; font-family: "Font Awesome 6 Free"; font-weight: 900; }
+      .uil-calendar-alt::before { content: "\f073"; font-family: "Font Awesome 6 Free"; font-weight: 900; }
+      .uil-history::before { content: "\f1da"; font-family: "Font Awesome 6 Free"; font-weight: 900; }
+      .uil-arrow-up::before { content: "\f062"; font-family: "Font Awesome 6 Free"; font-weight: 900; }
+      .uil-code::before { content: "\f121"; font-family: "Font Awesome 6 Free"; font-weight: 900; }
+      .uil-cloud::before { content: "\f0c2"; font-family: "Font Awesome 6 Free"; font-weight: 900; }
+      .uil-database::before { content: "\f1c0"; font-family: "Font Awesome 6 Free"; font-weight: 900; }
+      .uil-setting::before { content: "\f013"; font-family: "Font Awesome 6 Free"; font-weight: 900; }
+      .uil-angle-down::before { content: "\f107"; font-family: "Font Awesome 6 Free"; font-weight: 900; }
+      .uil-expand-arrows-alt::before { content: "\f31e"; font-family: "Font Awesome 6 Free"; font-weight: 900; }
+      .uil-compress-arrows::before { content: "\f78c"; font-family: "Font Awesome 6 Free"; font-weight: 900; }
+      .uil-phone::before { content: "\f095"; font-family: "Font Awesome 6 Free"; font-weight: 900; }
+      .uil-map-marker::before { content: "\f041"; font-family: "Font Awesome 6 Free"; font-weight: 900; }
+    </style>
     
     <!--==================== SWIPER CSS ====================-->
     <!-- <link rel="stylesheet" href="assets/css/swiper-bundle.min.css"> -->
@@ -663,7 +708,7 @@
     <script src="https://unpkg.com/scrollreveal@4.0.9/dist/scrollreveal.min.js"></script>
     
     <!--==================== SWIPER JS ====================-->
-    <script src="assets/js/swiper-bundle.min.js"></script>
+    <!-- Swiper JS removed - not currently used -->
 
     <!--==================== MAIN JS ====================-->
     <script src="assets/js/main.js"></script>
