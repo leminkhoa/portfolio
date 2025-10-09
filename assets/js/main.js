@@ -577,8 +577,61 @@
       }
     }
   
+    /*==================== SERVICE WORKER REGISTRATION ====================*/
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        // Clear existing service worker cache in development
+        if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') {
+          // Unregister existing service worker
+          navigator.serviceWorker.getRegistrations().then(registrations => {
+            registrations.forEach(registration => {
+              registration.unregister();
+              console.log('Service Worker unregistered for development');
+            });
+          });
+          
+          // Clear all caches
+          caches.keys().then(cacheNames => {
+            cacheNames.forEach(cacheName => {
+              caches.delete(cacheName);
+              console.log('Cache cleared:', cacheName);
+            });
+          });
+        } else {
+          // Only register service worker in production
+          navigator.serviceWorker.register('/sw.js')
+            .then(registration => {
+              console.log('Service Worker registered successfully:', registration.scope);
+              
+              // Check for updates
+              registration.addEventListener('updatefound', () => {
+                const newWorker = registration.installing;
+                newWorker.addEventListener('statechange', () => {
+                  if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                    // New content is available, show update notification
+                    showNotification('New version available! Refresh to update.', 'info');
+                  }
+                });
+              });
+            })
+            .catch(error => {
+              console.error('Service Worker registration failed:', error);
+            });
+        }
+      });
+    }
+
     /*==================== LOADING ANIMATION ====================*/
     window.addEventListener('load', () => {
+      // Hide loading screen
+      const loadingScreen = document.getElementById('loading-screen');
+      if (loadingScreen) {
+        loadingScreen.classList.add('hidden');
+        setTimeout(() => {
+          loadingScreen.style.display = 'none';
+        }, 500);
+      }
+      
       document.body.classList.add('loaded');
       document.body.classList.remove('loading');
       
@@ -648,10 +701,30 @@
       // Add loading class to body
       document.body.classList.add('loading');
       
+      // Initialize performance optimizations
+      preloadCriticalResources();
+      optimizeImageLoading();
+      
       // Remove loading class after page load
       window.addEventListener('load', () => {
         document.body.classList.remove('loading');
         document.body.classList.add('loaded');
+        
+        // Performance metrics collection
+        setTimeout(() => {
+          const perfData = performance.getEntriesByType('navigation')[0];
+          if (perfData) {
+            const loadTime = perfData.loadEventEnd - perfData.loadEventStart;
+            const domContentLoaded = perfData.domContentLoadedEventEnd - perfData.domContentLoadedEventStart;
+            
+            console.log('Page Load Time:', loadTime);
+            console.log('DOM Content Loaded:', domContentLoaded);
+            
+            // Store performance data
+            storage.set('page-load-time', loadTime.toString());
+            storage.set('dom-ready-time', domContentLoaded.toString());
+          }
+        }, 1000);
       });
   
       // Initialize scroll reveal if available
@@ -697,7 +770,13 @@
         const lcpObserver = new PerformanceObserver((list) => {
           const entries = list.getEntries();
           const lastEntry = entries[entries.length - 1];
-          console.log('LCP:', lastEntry.renderTime || lastEntry.loadTime);
+          const lcpTime = lastEntry.renderTime || lastEntry.loadTime;
+          console.log('LCP:', lcpTime);
+          
+          // Store LCP for analytics
+          if (lcpTime) {
+            storage.set('lcp-time', lcpTime.toString());
+          }
         });
         lcpObserver.observe({ entryTypes: ['largest-contentful-paint'] });
   
@@ -705,14 +784,112 @@
         const fidObserver = new PerformanceObserver((list) => {
           const entries = list.getEntries();
           entries.forEach(entry => {
-            console.log('FID:', entry.processingStart - entry.startTime);
+            const fidTime = entry.processingStart - entry.startTime;
+            console.log('FID:', fidTime);
+            
+            // Store FID for analytics
+            storage.set('fid-time', fidTime.toString());
           });
         });
         fidObserver.observe({ entryTypes: ['first-input'] });
+
+        // Monitor Cumulative Layout Shift
+        const clsObserver = new PerformanceObserver((list) => {
+          let clsValue = 0;
+          for (const entry of list.getEntries()) {
+            if (!entry.hadRecentInput) {
+              clsValue += entry.value;
+            }
+          }
+          console.log('CLS:', clsValue);
+          storage.set('cls-value', clsValue.toString());
+        });
+        clsObserver.observe({ entryTypes: ['layout-shift'] });
+
+        // Monitor First Contentful Paint
+        const fcpObserver = new PerformanceObserver((list) => {
+          const entries = list.getEntries();
+          const fcpTime = entries[0].startTime;
+          console.log('FCP:', fcpTime);
+          storage.set('fcp-time', fcpTime.toString());
+        });
+        fcpObserver.observe({ entryTypes: ['paint'] });
+
       } catch(e) {
         console.warn('Performance monitoring not available:', e);
       }
     }
+
+    /*==================== RESOURCE LOADING OPTIMIZATION ====================*/
+    // Preload critical resources
+    function preloadCriticalResources() {
+      const criticalImages = [
+        'assets/img/profiles/main.jpg',
+        'assets/img/profiles/aboutme.jpg'
+      ];
+
+      criticalImages.forEach(src => {
+        const link = document.createElement('link');
+        link.rel = 'preload';
+        link.as = 'image';
+        link.href = src;
+        document.head.appendChild(link);
+      });
+    }
+
+    // Optimize image loading
+    function optimizeImageLoading() {
+      // Simple image loading optimization without lazy loading
+      const images = document.querySelectorAll('img');
+      
+      images.forEach(img => {
+        // Add smooth loading animation
+        img.style.opacity = '0';
+        img.style.transition = 'opacity 0.3s ease';
+        
+        img.onload = () => {
+          img.style.opacity = '1';
+        };
+        
+        // If image is already loaded, show it immediately
+        if (img.complete) {
+          img.style.opacity = '1';
+        }
+      });
+    }
+
+    // Initialize optimizations
+    document.addEventListener('DOMContentLoaded', () => {
+      preloadCriticalResources();
+      optimizeImageLoading();
+      
+      // Ensure all images load properly
+      const allImages = document.querySelectorAll('img');
+      console.log('Found images:', allImages.length);
+      
+      allImages.forEach((img, index) => {
+        console.log(`Image ${index + 1}:`, img.src, 'Complete:', img.complete);
+        
+        // Add error handling for images
+        img.addEventListener('error', function() {
+          console.warn('Image failed to load:', this.src);
+          // You could add a fallback image here if needed
+        });
+        
+        // Ensure images are visible once loaded
+        img.addEventListener('load', function() {
+          console.log('Image loaded successfully:', this.src);
+          this.style.opacity = '1';
+          this.classList.add('loaded');
+        });
+        
+        // Force visibility for images that are already loaded
+        if (img.complete) {
+          img.style.opacity = '1';
+          img.classList.add('loaded');
+        }
+      });
+    });
   
     /*==================== CLEANUP ON PAGE UNLOAD ====================*/
     window.addEventListener('beforeunload', () => {

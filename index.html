@@ -21,6 +21,20 @@
     <meta name="twitter:title" content="Khoa Le Minh - Senior Data Engineer">
     <meta name="twitter:description" content="Transforming petabytes of data into actionable insights">
     
+    <!--==================== PERFORMANCE OPTIMIZATION ====================-->
+    <!-- Preload critical resources -->
+    <link rel="preload" href="assets/css/styles.css" as="style">
+    <link rel="preload" href="assets/js/main.js" as="script">
+    <link rel="preload" href="assets/img/profiles/main.jpg" as="image">
+    <link rel="preload" href="assets/img/profiles/aboutme.jpg" as="image">
+    
+    <!-- DNS prefetch for external resources -->
+    <link rel="dns-prefetch" href="//fonts.googleapis.com">
+    <link rel="dns-prefetch" href="//fonts.gstatic.com">
+    <link rel="dns-prefetch" href="//cdnjs.cloudflare.com">
+    <link rel="dns-prefetch" href="//cdn.jsdelivr.net">
+    <link rel="dns-prefetch" href="//unpkg.com">
+    
     <!--==================== FONTS ====================-->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -84,10 +98,31 @@
     <!--==================== FAVICON ====================-->
     <link rel="icon" type="image/x-icon" href="assets/img/profiles/avatar.jpg">
     
+    <!--==================== PWA MANIFEST ====================-->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#667eea">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Khoa Le Minh">
+    <link rel="apple-touch-icon" href="assets/img/profiles/avatar.jpg">
+    
     <title>Khoa Le Minh - Senior Data Engineer</title>
 </head>
 
 <body>
+    <!--==================== LOADING SCREEN ====================-->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-content">
+            <div class="loading-logo">
+                <div class="loading-logo-text">Khoa Le Minh</div>
+            </div>
+            <div class="loading-spinner">
+                <div class="spinner"></div>
+            </div>
+            <div class="loading-text">Loading...</div>
+        </div>
+    </div>
+
     <!--==================== HEADER ====================-->
     <header class="header" id="header">
         <nav class="nav container" aria-label="Main navigation">
@@ -168,7 +203,10 @@
 
                     <div class="home__img">
                         <div class="home__blob">
-                            <img src="assets/img/profiles/main.jpg" alt="Khoa Le Minh" class="home__blob-img">
+                            <img src="assets/img/profiles/main.jpg" 
+                                 alt="Khoa Le Minh" 
+                                 class="home__blob-img"
+                                 decoding="async">
                         </div>
                     </div>
 
@@ -217,7 +255,10 @@
 
             <div class="about__container container grid">
                 <div class="about__img">
-                    <img src="assets/img/profiles/aboutme.jpg" alt="Khoa Le Minh" class="about__img-photo">
+                    <img src="assets/img/profiles/aboutme.jpg" 
+                         alt="Khoa Le Minh" 
+                         class="about__img-photo"
+                         decoding="async">
                 </div>
 
                 <div class="about__data">
@@ -513,17 +554,26 @@
                     <h3 class="certifications__section-title">Professional Certificates</h3>
                     <div class="certifications__grid">
                         <div class="certifications__item">
-                            <img src="assets/img/badges/aws/CloudPractitionerFoundational.png" alt="AWS Cloud Practitioner" class="certifications__img">
+                            <img src="assets/img/badges/aws/CloudPractitionerFoundational.png" 
+                                 alt="AWS Cloud Practitioner" 
+                                 class="certifications__img"
+                                 decoding="async">
                             <h4 class="certifications__name">AWS Cloud Practitioner</h4>
                             <span class="certifications__date">2024</span>
                         </div>
                         <div class="certifications__item">
-                            <img src="assets/img/badges/databricks/DatabricksDEAssociate.png" alt="Databricks DE Associate" class="certifications__img">
+                            <img src="assets/img/badges/databricks/DatabricksDEAssociate.png" 
+                                 alt="Databricks DE Associate" 
+                                 class="certifications__img"
+                                 decoding="async">
                             <h4 class="certifications__name">Databricks DE Associate</h4>
                             <span class="certifications__date">2024</span>
                         </div>
                         <div class="certifications__item">
-                            <img src="assets/img/badges/databricks/DatabricksDEProfessional.png" alt="Databricks DE Professional" class="certifications__img">
+                            <img src="assets/img/badges/databricks/DatabricksDEProfessional.png" 
+                                 alt="Databricks DE Professional" 
+                                 class="certifications__img"
+                                 decoding="async">
                             <h4 class="certifications__name">Databricks DE Professional</h4>
                             <span class="certifications__date">2024</span>
                         </div>
@@ -535,22 +585,34 @@
                     <h3 class="certifications__section-title">Training Courses</h3>
                     <div class="certifications__grid">
                         <div class="certifications__item">
-                            <img src="assets/img/courses/udacity/UdacityDataScientist.png" alt="Data Scientist" class="certifications__img">
+                            <img src="assets/img/courses/udacity/UdacityDataScientist.png" 
+                                 alt="Data Scientist" 
+                                 class="certifications__img"
+                                 decoding="async">
                             <h4 class="certifications__name">Data Scientist</h4>
                             <span class="certifications__date">Udacity</span>
                         </div>
                         <div class="certifications__item">
-                            <img src="assets/img/courses/udacity/UdacityDE.png" alt="Data Engineering" class="certifications__img">
+                            <img src="assets/img/courses/udacity/UdacityDE.png" 
+                                 alt="Data Engineering" 
+                                 class="certifications__img"
+                                 decoding="async">
                             <h4 class="certifications__name">Data Engineering</h4>
                             <span class="certifications__date">Udacity</span>
                         </div>
                         <div class="certifications__item">
-                            <img src="assets/img/courses/udacity/UdacityMLOps.png" alt="ML DevOps Engineer" class="certifications__img">
+                            <img src="assets/img/courses/udacity/UdacityMLOps.png" 
+                                 alt="ML DevOps Engineer" 
+                                 class="certifications__img"
+                                 decoding="async">
                             <h4 class="certifications__name">ML DevOps Engineer</h4>
                             <span class="certifications__date">Udacity</span>
                         </div>
                         <div class="certifications__item">
-                            <img src="assets/img/courses/udacity/UdacityNLP.png" alt="Natural Language Processing" class="certifications__img">
+                            <img src="assets/img/courses/udacity/UdacityNLP.png" 
+                                 alt="Natural Language Processing" 
+                                 class="certifications__img"
+                                 decoding="async">
                             <h4 class="certifications__name">Natural Language Processing</h4>
                             <span class="certifications__date">Udacity</span>
                         </div>
@@ -561,7 +623,11 @@
                 <div class="certifications__section">
                     <h3 class="certifications__section-title">Language Proficiency</h3>
                     <div class="certifications__language">
-                        <img src="assets/img/ielts/ielts-2019.png" alt="IELTS Certificate" class="certifications__language-img">
+                        <img src="assets/img/ielts/ielts-2019.png" 
+                             alt="IELTS Certificate" 
+                             class="certifications__language-img"
+                             loading="lazy"
+                             decoding="async">
                         <div class="certifications__language-info">
                             <h4 class="certifications__language-title">IELTS Academic 7.5</h4>
                             <div class="certifications__language-scores">
