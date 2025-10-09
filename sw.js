@@ -28,6 +28,9 @@ const STATIC_ASSETS = [
   '/assets/img/courses/udacity/UdacityDE.png',
   '/assets/img/courses/udacity/UdacityMLOps.png',
   '/assets/img/courses/udacity/UdacityNLP.png',
+  '/assets/img/courses/udacity/UdacityCloudDeveloper.png',
+  '/assets/img/courses/udacity/UdacityFullStackWebDeveloper.png',
+  '/assets/img/courses/ttth/DataScienceCapstone.png',
   '/assets/img/ielts/ielts-2019.png',
   // External resources
   'https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap',
