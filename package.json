@@ -1,0 +1,44 @@
+{
+  "name": "khoa-le-minh-portfolio",
+  "version": "1.0.0",
+  "description": "Modern portfolio website for Khoa Le Minh - Senior Data Engineer",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "dev": "python -m http.server 8000",
+    "build": "echo 'No build process needed for static site'",
+    "optimize": "echo 'Optimizing assets...' && cleancss -o assets/css/styles.min.css assets/css/styles.css && uglifyjs assets/js/main.js -o assets/js/main.min.js",
+    "serve": "python -m http.server 8000"
+  },
+  "keywords": [
+    "portfolio",
+    "data-engineer",
+    "frontend",
+    "responsive",
+    "modern",
+    "animation"
+  ],
+  "author": {
+    "name": "Khoa Le Minh",
+    "email": "leminkhoa@gmail.com",
+    "url": "https://linkedin.com/in/khoalm/"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/leminkhoa/portfolio.git"
+  },
+  "homepage": "https://leminkhoa.github.io/portfolio",
+  "devDependencies": {
+    "clean-css-cli": "^5.6.2",
+    "uglify-js": "^3.17.4"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead"
+  ]
+}
