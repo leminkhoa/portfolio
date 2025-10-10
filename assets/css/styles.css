@@ -690,6 +690,27 @@ button {
   color: var(--first-color);
 }
 
+/*==================== EXPERIENCE ANIMATION FIX ====================*/
+/* Ensure experience content is always visible without scroll animation */
+.experience__data {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+  visibility: visible !important;
+}
+
+.experience__content .experience__data {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+  visibility: visible !important;
+}
+
+/* Override any scroll reveal animations for experience section */
+.experience__data[data-sr-id] {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+  visibility: visible !important;
+}
+
 /*==================== EDUCATION ====================*/
 .education__container {
   max-width: 1200px;
