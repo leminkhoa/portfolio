@@ -37,21 +37,6 @@ const STATIC_ASSETS = [
   'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css',
   'https://cdn.jsdelivr.net/npm/typed.js@2.0.12',
   'https://unpkg.com/scrollreveal@4.0.9/dist/scrollreveal.min.js',
-  // Skill icons from devicons
-  'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg',
-  'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/go/go-original.svg',
-  'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg',
-  'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-plain-wordmark.svg',
-  'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azure/azure-original.svg',
-  'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg',
-  'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/terraform/terraform-original.svg',
-  'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/ansible/ansible-original.svg',
-  // Company logos
-  'https://companieslogo.com/img/orig/databricks-c40eaf44.png?t=1720244494',
-  'https://companieslogo.com/img/orig/SNOW-35164165.png?t=1751096598',
-  // Business Intelligence icons
-  'https://raw.githubusercontent.com/microsoft/PowerBI-Icons/main/PNG/Power-BI.png',
-  'https://img.icons8.com/?size=100&id=9Kvi1p1F0tUo&format=png&color=000000'
 ];
 
 // Install event - cache static assets
@@ -73,28 +58,6 @@ self.addEventListener('install', event => {
   );
 });
 
-// Activate event - clean up old caches
-self.addEventListener('activate', event => {
-  console.log('Service Worker: Activating...');
-  event.waitUntil(
-    caches.keys()
-      .then(cacheNames => {
-        return Promise.all(
-          cacheNames.map(cacheName => {
-            if (cacheName !== STATIC_CACHE && cacheName !== DYNAMIC_CACHE) {
-              console.log('Service Worker: Deleting old cache', cacheName);
-              return caches.delete(cacheName);
-            }
-          })
-        );
-      })
-      .then(() => {
-        console.log('Service Worker: Activated');
-        return self.clients.claim();
-      })
-  );
-});
-
 // Fetch event - serve from cache, fallback to network
 self.addEventListener('fetch', event => {
   const { request } = event;
@@ -105,10 +68,16 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // Skip external API calls
-  if (url.origin !== location.origin && !url.hostname.includes('fonts.googleapis.com') && 
-      !url.hostname.includes('fonts.gstatic.com') && !url.hostname.includes('cdnjs.cloudflare.com') &&
-      !url.hostname.includes('cdn.jsdelivr.net') && !url.hostname.includes('unpkg.com')) {
+  // Skip external API calls (optimized with array)
+  const allowedHosts = [
+    'fonts.googleapis.com',
+    'fonts.gstatic.com', 
+    'cdnjs.cloudflare.com',
+    'cdn.jsdelivr.net',
+    'unpkg.com'
+  ];
+  
+  if (url.origin !== location.origin && !allowedHosts.some(host => url.hostname.includes(host))) {
     return;
   }
 
@@ -240,18 +209,47 @@ self.addEventListener('message', event => {
 
 // Cache size management
 const MAX_CACHE_SIZE = 50 * 1024 * 1024; // 50MB
+const MAX_CACHE_ITEMS = 50;
 
-function manageCacheSize() {
-  caches.open(DYNAMIC_CACHE).then(cache => {
-    cache.keys().then(keys => {
-      if (keys.length > 50) { // Limit to 50 items
-        cache.delete(keys[0]).then(() => {
-          manageCacheSize();
-        });
-      }
-    });
-  });
+async function manageCacheSize() {
+  try {
+    const cache = await caches.open(DYNAMIC_CACHE);
+    const keys = await cache.keys();
+    
+    if (keys.length > MAX_CACHE_ITEMS) {
+      // Delete oldest items (FIFO)
+      const itemsToDelete = keys.slice(0, keys.length - MAX_CACHE_ITEMS);
+      await Promise.all(itemsToDelete.map(key => cache.delete(key)));
+      console.log(`Service Worker: Cleaned up ${itemsToDelete.length} cache items`);
+    }
+  } catch (error) {
+    console.error('Service Worker: Cache cleanup failed', error);
+  }
 }
 
 // Periodic cache cleanup
 setInterval(manageCacheSize, 24 * 60 * 60 * 1000); // Daily cleanup
+
+// Initial cache cleanup on activation
+self.addEventListener('activate', event => {
+  console.log('Service Worker: Activating...');
+  event.waitUntil(
+    caches.keys()
+      .then(cacheNames => {
+        return Promise.all(
+          cacheNames.map(cacheName => {
+            if (cacheName !== STATIC_CACHE && cacheName !== DYNAMIC_CACHE) {
+              console.log('Service Worker: Deleting old cache', cacheName);
+              return caches.delete(cacheName);
+            }
+          })
+        );
+      })
+      .then(() => {
+        console.log('Service Worker: Activated');
+        // Run initial cache cleanup
+        manageCacheSize();
+        return self.clients.claim();
+      })
+  );
+});
