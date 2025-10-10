@@ -1,7 +1,7 @@
 /*==================== SERVICE WORKER ====================*/
-const CACHE_NAME = 'portfolio-v1.0.0';
-const STATIC_CACHE = 'portfolio-static-v1.0.0';
-const DYNAMIC_CACHE = 'portfolio-dynamic-v1.0.0';
+const CACHE_NAME = 'portfolio-v1.0.1';
+const STATIC_CACHE = 'portfolio-static-v1.0.1';
+const DYNAMIC_CACHE = 'portfolio-dynamic-v1.0.1';
 
 // Resources to cache immediately
 const STATIC_ASSETS = [
@@ -32,6 +32,8 @@ const STATIC_ASSETS = [
   './assets/img/courses/udacity/UdacityFullStackWebDeveloper.png',
   './assets/img/courses/ttth/DataScienceCapstone.png',
   './assets/img/ielts/ielts-2019.png',
+  // Education assets
+  './assets/img/education/IU.png',
   // External resources
   'https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap',
   'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css',
@@ -227,8 +229,26 @@ async function manageCacheSize() {
   }
 }
 
-// Periodic cache cleanup
-setInterval(manageCacheSize, 24 * 60 * 60 * 1000); // Daily cleanup
+// Clear all dynamic cache entries (for 10-minute refresh)
+async function clearDynamicCache() {
+  try {
+    const cache = await caches.open(DYNAMIC_CACHE);
+    const keys = await cache.keys();
+    
+    if (keys.length > 0) {
+      await Promise.all(keys.map(key => cache.delete(key)));
+      console.log(`Service Worker: Cleared ${keys.length} dynamic cache entries`);
+    }
+  } catch (error) {
+    console.error('Service Worker: Dynamic cache clear failed', error);
+  }
+}
+
+// Periodic cache cleanup - every 10 minutes
+setInterval(() => {
+  clearDynamicCache(); // Clear all dynamic cache entries
+  manageCacheSize();   // Also run size management
+}, 10 * 60 * 1000); // 10 minutes cleanup
 
 // Initial cache cleanup on activation
 self.addEventListener('activate', event => {
