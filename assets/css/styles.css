@@ -2489,17 +2489,17 @@ body:not(.using-mouse) .cursor {
   font-size: var(--small-font-size);
 }
 
-.skills__expert { 
+.skills__advanced { 
   width: 100%; 
   background: linear-gradient(90deg, #4CAF50, #8BC34A);
 }
 
-.skills__advanced { 
+.skills__proficient { 
   width: 66.67%; 
   background: linear-gradient(90deg, #FF9800, #FFC107);
 }
 
-.skills__intermediate { 
+.skills__core { 
   width: 33.33%; 
   background: linear-gradient(90deg, #2196F3, #03A9F4);
 }
@@ -2519,15 +2519,15 @@ body:not(.using-mouse) .cursor {
   border-radius: 1px;
 }
 
-.skills__expert::after {
+.skills__advanced::after {
   right: 0;
 }
 
-.skills__advanced::after {
+.skills__proficient::after {
   right: 33.33%;
 }
 
-.skills__intermediate::after {
+.skills__core::after {
   right: 66.67%;
 }
 
