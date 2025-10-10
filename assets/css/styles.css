@@ -690,6 +690,273 @@ button {
   color: var(--first-color);
 }
 
+/*==================== EDUCATION ====================*/
+.education__container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.education__content {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 400px;
+}
+
+.education__card {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(216, 213, 216, 0.1);
+  border-radius: var(--border-radius-xl);
+  padding: var(--space-2xl);
+  width: 100%;
+  max-width: 800px;
+  position: relative;
+  overflow: hidden;
+  transition: all var(--transition-slow) var(--transition-smooth);
+}
+
+.education__card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(135deg, 
+    rgba(102, 126, 234, 0.1) 0%, 
+    rgba(118, 75, 162, 0.1) 50%, 
+    rgba(102, 126, 234, 0.1) 100%);
+  opacity: 0;
+  transition: opacity var(--transition-slow) var(--transition-smooth);
+}
+
+.education__card:hover::before {
+  opacity: 1;
+}
+
+.education__card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 
+    var(--shadow-lg),
+    var(--shadow-xl),
+    0 0 0 1px rgba(102, 126, 234, 0.2);
+}
+
+.education__header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+  margin-bottom: var(--space-xl);
+  padding-bottom: var(--space-lg);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.education__logo {
+  flex-shrink: 0;
+  width: 80px;
+  height: 80px;
+  border-radius: var(--border-radius-lg);
+  background: var(--surface-raised);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid rgba(102, 126, 234, 0.2);
+  transition: all var(--transition-base) var(--transition-smooth);
+}
+
+.education__card:hover .education__logo {
+  transform: scale(1.1);
+  border-color: rgba(102, 126, 234, 0.4);
+  box-shadow: 0 0 20px rgba(102, 126, 234, 0.3);
+}
+
+.education__logo-img {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  transition: all var(--transition-base) var(--transition-smooth);
+}
+
+.education__card:hover .education__logo-img {
+  transform: scale(1.05);
+}
+
+.education__info {
+  flex: 1;
+}
+
+.education__university {
+  font-size: var(--h2-font-size);
+  font-weight: var(--font-bold);
+  color: var(--title-color);
+  margin-bottom: var(--space-2xs);
+  line-height: 1.2;
+}
+
+.education__parent {
+  font-size: var(--normal-font-size);
+  color: var(--text-color-light);
+  margin-bottom: var(--space-sm);
+  font-style: italic;
+}
+
+.education__period {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  font-size: var(--small-font-size);
+  color: var(--first-color);
+  font-weight: var(--font-medium);
+}
+
+.education__period i {
+  font-size: var(--normal-font-size);
+}
+
+.education__details {
+  margin-top: var(--space-lg);
+}
+
+.education__degree-title {
+  font-size: var(--h3-font-size);
+  font-weight: var(--font-semi-bold);
+  color: var(--title-color);
+  margin-bottom: var(--space-lg);
+  text-align: center;
+  position: relative;
+}
+
+.education__degree-title::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--first-color), var(--first-color-alt));
+  border-radius: var(--border-radius-sm);
+}
+
+.education__achievements {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.education__achievement {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: var(--border-radius-lg);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: all var(--transition-base) var(--transition-smooth);
+}
+
+.education__achievement:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(102, 126, 234, 0.2);
+  transform: translateX(8px);
+}
+
+.education__achievement-icon {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--border-radius-md);
+  background: linear-gradient(135deg, var(--first-color), var(--first-color-alt));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: var(--h3-font-size);
+  box-shadow: var(--shadow-md);
+  transition: all var(--transition-base) var(--transition-smooth);
+}
+
+.education__achievement:hover .education__achievement-icon {
+  transform: scale(1.1);
+  box-shadow: var(--shadow-lg);
+}
+
+.education__achievement-content {
+  flex: 1;
+}
+
+.education__achievement-title {
+  font-size: var(--normal-font-size);
+  font-weight: var(--font-semi-bold);
+  color: var(--title-color);
+  margin-bottom: var(--space-2xs);
+}
+
+.education__achievement-desc {
+  font-size: var(--small-font-size);
+  color: var(--text-color-light);
+  line-height: 1.5;
+}
+
+/* Education Responsive Design */
+@media screen and (max-width: 768px) {
+  .education__card {
+    padding: var(--space-lg);
+  }
+  
+  .education__header {
+    flex-direction: column;
+    text-align: center;
+    gap: var(--space-md);
+  }
+  
+  .education__logo {
+    width: 70px;
+    height: 70px;
+  }
+  
+  .education__logo-img {
+    width: 50px;
+    height: 50px;
+  }
+  
+  .education__university {
+    font-size: var(--h3-font-size);
+  }
+  
+  .education__achievement {
+    flex-direction: column;
+    text-align: center;
+    gap: var(--space-sm);
+  }
+  
+  .education__achievement:hover {
+    transform: translateY(-4px);
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .education__card {
+    padding: var(--space-md);
+  }
+  
+  .education__logo {
+    width: 60px;
+    height: 60px;
+  }
+  
+  .education__logo-img {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .education__university {
+    font-size: var(--normal-font-size);
+  }
+  
+  .education__degree-title {
+    font-size: var(--normal-font-size);
+  }
+}
+
 /*==================== CONTACT ====================*/
 .contact__container {
   row-gap: var(--space-2xl);
