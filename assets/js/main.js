@@ -226,6 +226,14 @@
         });
         tab.classList.add('experience__active');
         tab.setAttribute('aria-selected', 'true');
+        
+        // Force show content immediately without scroll animation
+        const experienceData = target.querySelectorAll('.experience__data');
+        experienceData.forEach(data => {
+          data.style.opacity = '1';
+          data.style.transform = 'translateY(0)';
+          data.style.visibility = 'visible';
+        });
       });
     });
   
@@ -737,12 +745,20 @@
           duration: 2500,
           delay: 400,
         });
-  
+
         sr.reveal('.home__data, .home__img, .section__title, .section__subtitle', {delay: 200});
         sr.reveal('.home__social-icon', {interval: 200});
         sr.reveal('.about__img, .about__data', {delay: 400});
-        sr.reveal('.skills__content, .experience__data, .certifications__item', {interval: 100});
+        sr.reveal('.skills__content, .certifications__item', {interval: 100});
         sr.reveal('.contact__information, .contact__form', {delay: 400});
+        
+        // Experience section - show immediately without scroll animation
+        sr.reveal('.experience__data', {
+          duration: 0,
+          delay: 0,
+          distance: '0px',
+          reset: false
+        });
       }
     });
   
