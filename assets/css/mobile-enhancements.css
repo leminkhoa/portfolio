@@ -18,8 +18,9 @@
     box-shadow: 2px 0 10px rgba(0,0,0,0.3) !important;
     border-radius: 0 !important;
     transition: left var(--transition-base) var(--transition-smooth) !important;
-    z-index: calc(var(--z-modal) + 1) !important;
+    z-index: calc(var(--z-modal) + 10) !important; /* Much higher z-index */
     overflow-y: auto !important;
+    pointer-events: auto !important; /* Ensure menu is clickable */
   }
 
   .nav__menu.show-menu {
@@ -31,7 +32,7 @@
     flex-direction: column !important;
     gap: var(--space-lg) !important;
     grid-template-columns: none !important;
-    z-index: calc(var(--z-modal) + 2) !important;
+    z-index: calc(var(--z-modal) + 11) !important;
     position: relative !important;
   }
 
@@ -47,7 +48,7 @@
     transition: all var(--transition-base) ease !important;
     background: transparent !important;
     pointer-events: auto !important;
-    z-index: calc(var(--z-modal) + 2) !important;
+    z-index: calc(var(--z-modal) + 12) !important;
     position: relative !important;
   }
 
@@ -79,6 +80,8 @@
     align-items: center !important;
     justify-content: center !important;
     transition: all var(--transition-base) ease !important;
+    z-index: calc(var(--z-modal) + 13) !important;
+    pointer-events: auto !important;
   }
 
   .nav__close:hover {
@@ -112,7 +115,7 @@
     overflow: hidden !important;
   }
 
-  /* Overlay for mobile menu */
+  /* Overlay for mobile menu - positioned to not interfere with menu */
   .nav__overlay {
     position: fixed !important;
     top: 0 !important;
@@ -120,7 +123,7 @@
     width: 100% !important;
     height: 100% !important;
     background: rgba(0, 0, 0, 0.5) !important;
-    z-index: calc(var(--z-modal) - 2) !important;
+    z-index: calc(var(--z-modal) - 1) !important;
     opacity: 0 !important;
     visibility: hidden !important;
     transition: all var(--transition-base) ease !important;
@@ -132,6 +135,7 @@
     visibility: visible !important;
     pointer-events: auto !important;
   }
+
 }
 
 /*==================== MOBILE HOME SECTION IMPROVEMENTS ====================*/

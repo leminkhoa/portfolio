@@ -17,7 +17,6 @@ const STATIC_ASSETS = [
   './assets/js/main.js',
   './assets/img/profiles/main.jpg',
   './assets/img/profiles/aboutme.jpg',
-  './assets/img/profiles/avatar.jpg',
   './assets/pdf/[Khoa Le Minh] Resume.pdf',
   // Company logos
   './assets/img/companies/rackspace.jpg',
@@ -253,8 +252,8 @@ self.addEventListener('push', event => {
     const data = event.data.json();
     const options = {
       body: data.body,
-      icon: '/assets/img/profiles/avatar.jpg',
-      badge: '/assets/img/profiles/avatar.jpg',
+      icon: '/assets/img/profiles/aboutme.jpg',
+      badge: '/assets/img/profiles/aboutme.jpg',
       vibrate: [100, 50, 100],
       data: {
         dateOfArrival: Date.now(),
