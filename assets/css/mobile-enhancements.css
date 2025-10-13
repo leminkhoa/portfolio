@@ -22,6 +22,10 @@
     overflow-y: auto !important;
   }
 
+  .nav__menu.show-menu {
+    left: 0 !important;
+  }
+
   .nav__list {
     display: flex !important;
     flex-direction: column !important;
@@ -402,6 +406,74 @@
     background: var(--surface-overlay) !important;
     border-radius: var(--border-radius-lg) !important;
     border: 1px solid rgba(255,255,255,0.1) !important;
+  }
+}
+
+/*==================== MOBILE CONTACT SECTION IMPROVEMENTS ====================*/
+@media screen and (max-width: 768px) {
+  .contact__container {
+    grid-template-columns: 1fr !important;
+    gap: var(--space-xl) !important;
+    padding: var(--space-lg) !important;
+    text-align: center !important;
+    justify-items: center !important;
+  }
+
+  .contact__information {
+    width: 100% !important;
+    max-width: 500px !important;
+    margin: 0 auto !important;
+  }
+
+  .contact__form {
+    width: 100% !important;
+    max-width: 500px !important;
+    margin: 0 auto !important;
+  }
+
+  .contact__info {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: var(--space-md) !important;
+    margin-bottom: var(--space-lg) !important;
+  }
+
+  .contact__card {
+    text-align: center !important;
+    padding: var(--space-md) !important;
+    background: var(--surface-overlay) !important;
+    border-radius: var(--border-radius-lg) !important;
+    border: 1px solid rgba(255,255,255,0.1) !important;
+    transition: all var(--transition-base) ease !important;
+  }
+
+  .contact__card:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: var(--shadow-md) !important;
+  }
+
+  .contact__social {
+    justify-content: center !important;
+    gap: var(--space-md) !important;
+  }
+
+  .contact__social-link {
+    width: 48px !important;
+    height: 48px !important;
+    font-size: 1.25rem !important;
+    background: var(--surface-overlay) !important;
+    border-radius: var(--border-radius-full) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    transition: all var(--transition-base) ease !important;
+  }
+
+  .contact__social-link:hover {
+    background: var(--first-color) !important;
+    color: white !important;
+    transform: translateY(-2px) !important;
+    box-shadow: var(--shadow-lg) !important;
   }
 }
 
