@@ -140,14 +140,14 @@
         document.body.classList.add('nav-open');
         navToggle.setAttribute('aria-expanded', 'true');
         
-        // Create and show overlay
-        const overlay = createMobileOverlay();
-        overlay.classList.add('show');
+        // Temporarily disable overlay to test if it's causing the issue
+        // const overlay = createMobileOverlay();
+        // overlay.classList.add('show');
         
         // Remove any existing event listeners to prevent duplicates
-        overlay.removeEventListener('click', hideMobileMenu);
+        // overlay.removeEventListener('click', hideMobileMenu);
         // Close menu when clicking overlay
-        overlay.addEventListener('click', hideMobileMenu);
+        // overlay.addEventListener('click', hideMobileMenu);
         
         // Prevent body scroll
         document.body.style.overflow = 'hidden';
