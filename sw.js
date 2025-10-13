@@ -1,7 +1,13 @@
 /*==================== SERVICE WORKER ====================*/
-const CACHE_NAME = 'portfolio-v1.0.1';
-const STATIC_CACHE = 'portfolio-static-v1.0.1';
-const DYNAMIC_CACHE = 'portfolio-dynamic-v1.0.1';
+// Use timestamp-based cache names for better versioning
+const CACHE_VERSION = Date.now();
+const CACHE_NAME = `portfolio-v${CACHE_VERSION}`;
+const STATIC_CACHE = `portfolio-static-v${CACHE_VERSION}`;
+const DYNAMIC_CACHE = `portfolio-dynamic-v${CACHE_VERSION}`;
+
+// Add cache expiration times
+const STATIC_CACHE_EXPIRY = 7 * 24 * 60 * 60 * 1000; // 7 days
+const DYNAMIC_CACHE_EXPIRY = 24 * 60 * 60 * 1000; // 1 day
 
 // Resources to cache immediately
 const STATIC_ASSETS = [
@@ -41,7 +47,7 @@ const STATIC_ASSETS = [
   'https://unpkg.com/scrollreveal@4.0.9/dist/scrollreveal.min.js',
 ];
 
-// Install event - cache static assets
+// Install event - cache static assets with better error handling
 self.addEventListener('install', event => {
   console.log('Service Worker: Installing...');
   event.waitUntil(
@@ -52,15 +58,17 @@ self.addEventListener('install', event => {
       })
       .then(() => {
         console.log('Service Worker: Static assets cached');
+        // Force activation of new service worker
         return self.skipWaiting();
       })
       .catch(error => {
         console.error('Service Worker: Failed to cache static assets', error);
+        // Don't fail the installation if some assets can't be cached
       })
   );
 });
 
-// Fetch event - serve from cache, fallback to network
+// Enhanced fetch event with better cache strategies
 self.addEventListener('fetch', event => {
   const { request } = event;
   const url = new URL(request.url);
@@ -83,6 +91,36 @@ self.addEventListener('fetch', event => {
     return;
   }
 
+  // For HTML files, use network-first strategy to ensure fresh content
+  if (request.destination === 'document' || url.pathname === '/' || url.pathname.endsWith('.html')) {
+    event.respondWith(
+      fetch(request)
+        .then(response => {
+          // Cache successful responses
+          if (response.status === 200) {
+            const responseToCache = response.clone();
+            caches.open(DYNAMIC_CACHE)
+              .then(cache => {
+                addTimestampToCache(cache, request, responseToCache);
+              });
+          }
+          return response;
+        })
+        .catch(() => {
+          // Fallback to cache if network fails
+          return caches.match(request)
+            .then(cachedResponse => {
+              if (cachedResponse) {
+                return cachedResponse;
+              }
+              // Return offline page for navigation requests
+              return caches.match('./index.html');
+            });
+        })
+    );
+    return;
+  }
+
   // For images, try cache first, then network
   if (request.destination === 'image') {
     event.respondWith(
@@ -94,12 +132,11 @@ self.addEventListener('fetch', event => {
           
           return fetch(request)
             .then(response => {
-              // Cache successful image responses
               if (response.status === 200) {
                 const responseToCache = response.clone();
                 caches.open(DYNAMIC_CACHE)
                   .then(cache => {
-                    cache.put(request, responseToCache);
+                    addTimestampToCache(cache, request, responseToCache);
                   });
               }
               return response;
@@ -109,6 +146,48 @@ self.addEventListener('fetch', event => {
     return;
   }
 
+  // For CSS and JS files, use stale-while-revalidate strategy
+  if (request.destination === 'style' || request.destination === 'script') {
+    event.respondWith(
+      caches.match(request)
+        .then(cachedResponse => {
+          // Return cached version immediately
+          if (cachedResponse) {
+            // Update cache in background
+            fetch(request)
+              .then(response => {
+                if (response.status === 200) {
+                  const responseToCache = response.clone();
+                  caches.open(DYNAMIC_CACHE)
+                    .then(cache => {
+                      cache.put(request, responseToCache);
+                    });
+                }
+              })
+              .catch(() => {
+                // Ignore network errors for background updates
+              });
+            return cachedResponse;
+          }
+
+          // If not in cache, fetch from network
+          return fetch(request)
+            .then(response => {
+              if (response.status === 200) {
+                const responseToCache = response.clone();
+                caches.open(DYNAMIC_CACHE)
+                  .then(cache => {
+                    addTimestampToCache(cache, request, responseToCache);
+                  });
+              }
+              return response;
+            });
+        })
+    );
+    return;
+  }
+
+  // Default strategy for other resources
   event.respondWith(
     caches.match(request)
       .then(cachedResponse => {
@@ -198,7 +277,7 @@ self.addEventListener('notificationclick', event => {
   );
 });
 
-// Message handling for cache management
+// Enhanced message handling for cache management
 self.addEventListener('message', event => {
   if (event.data && event.data.type === 'SKIP_WAITING') {
     self.skipWaiting();
@@ -207,11 +286,49 @@ self.addEventListener('message', event => {
   if (event.data && event.data.type === 'GET_VERSION') {
     event.ports[0].postMessage({ version: CACHE_NAME });
   }
+  
+  if (event.data && event.data.type === 'CLEAR_CACHE') {
+    clearDynamicCache().then(() => {
+      event.ports[0].postMessage({ success: true, message: 'Cache cleared' });
+    }).catch(error => {
+      event.ports[0].postMessage({ success: false, error: error.message });
+    });
+  }
+  
+  if (event.data && event.data.type === 'FORCE_REFRESH') {
+    clearDynamicCache().then(() => {
+      // Notify all clients to reload
+      self.clients.matchAll().then(clients => {
+        clients.forEach(client => {
+          client.postMessage({ type: 'FORCE_RELOAD' });
+        });
+      });
+    });
+  }
 });
 
-// Cache size management
+// Enhanced cache management with expiration
 const MAX_CACHE_SIZE = 50 * 1024 * 1024; // 50MB
 const MAX_CACHE_ITEMS = 50;
+
+// Check if cache entry is expired
+function isCacheExpired(entry, expiryTime) {
+  return Date.now() - entry.timestamp > expiryTime;
+}
+
+// Add timestamp to cache entries
+async function addTimestampToCache(cache, request, response) {
+  const responseWithTimestamp = new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers: {
+      ...response.headers,
+      'sw-cache-timestamp': Date.now().toString()
+    }
+  });
+  
+  await cache.put(request, responseWithTimestamp);
+}
 
 async function manageCacheSize() {
   try {
@@ -229,7 +346,28 @@ async function manageCacheSize() {
   }
 }
 
-// Clear all dynamic cache entries (for 10-minute refresh)
+// Clear expired cache entries
+async function clearExpiredCache() {
+  try {
+    const cache = await caches.open(DYNAMIC_CACHE);
+    const keys = await cache.keys();
+    
+    for (const key of keys) {
+      const response = await cache.match(key);
+      if (response) {
+        const timestamp = response.headers.get('sw-cache-timestamp');
+        if (timestamp && Date.now() - parseInt(timestamp) > DYNAMIC_CACHE_EXPIRY) {
+          await cache.delete(key);
+          console.log('Service Worker: Removed expired cache entry', key.url);
+        }
+      }
+    }
+  } catch (error) {
+    console.error('Service Worker: Cache expiration cleanup failed', error);
+  }
+}
+
+// Clear all dynamic cache entries (for forced refresh)
 async function clearDynamicCache() {
   try {
     const cache = await caches.open(DYNAMIC_CACHE);
@@ -244,13 +382,13 @@ async function clearDynamicCache() {
   }
 }
 
-// Periodic cache cleanup - every 10 minutes
+// Periodic cache cleanup - every 5 minutes (more frequent)
 setInterval(() => {
-  clearDynamicCache(); // Clear all dynamic cache entries
+  clearExpiredCache(); // Remove expired entries
   manageCacheSize();   // Also run size management
-}, 10 * 60 * 1000); // 10 minutes cleanup
+}, 5 * 60 * 1000); // 5 minutes cleanup
 
-// Initial cache cleanup on activation
+// Enhanced activation with better cache management
 self.addEventListener('activate', event => {
   console.log('Service Worker: Activating...');
   event.waitUntil(
@@ -258,7 +396,8 @@ self.addEventListener('activate', event => {
       .then(cacheNames => {
         return Promise.all(
           cacheNames.map(cacheName => {
-            if (cacheName !== STATIC_CACHE && cacheName !== DYNAMIC_CACHE) {
+            // Delete old cache versions
+            if (!cacheName.includes(CACHE_VERSION.toString())) {
               console.log('Service Worker: Deleting old cache', cacheName);
               return caches.delete(cacheName);
             }
@@ -268,6 +407,7 @@ self.addEventListener('activate', event => {
       .then(() => {
         console.log('Service Worker: Activated');
         // Run initial cache cleanup
+        clearExpiredCache();
         manageCacheSize();
         return self.clients.claim();
       })
