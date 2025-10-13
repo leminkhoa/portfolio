@@ -25,33 +25,194 @@
     document.addEventListener('mousedown', () => {
       document.body.classList.add('using-mouse');
     });
-  
+
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Tab') {
         document.body.classList.remove('using-mouse');
       }
+    });
+
+    /*==================== MOBILE ENHANCEMENTS ====================*/
+    function enhanceMobileExperience() {
+      const isMobile = window.innerWidth <= 768;
+      
+      if (isMobile) {
+        document.body.classList.add('mobile-device');
+        
+        // Add touch-friendly classes
+        document.body.classList.add('touch-device');
+        
+        // Enhance button interactions
+        const buttons = document.querySelectorAll('.button');
+        buttons.forEach(button => {
+          button.addEventListener('touchstart', function() {
+            this.classList.add('touch-active');
+          });
+          
+          button.addEventListener('touchend', function() {
+            setTimeout(() => {
+              this.classList.remove('touch-active');
+            }, 150);
+          });
+        });
+        
+        // Enhance social icons
+        const socialIcons = document.querySelectorAll('.home__social-icon, .footer__social');
+        socialIcons.forEach(icon => {
+          icon.addEventListener('touchstart', function() {
+            this.classList.add('touch-active');
+          });
+          
+          icon.addEventListener('touchend', function() {
+            setTimeout(() => {
+              this.classList.remove('touch-active');
+            }, 150);
+          });
+        });
+        
+        // Prevent zoom on double tap
+        let lastTouchEnd = 0;
+        document.addEventListener('touchend', function (event) {
+          const now = (new Date()).getTime();
+          if (now - lastTouchEnd <= 300) {
+            event.preventDefault();
+          }
+          lastTouchEnd = now;
+        }, false);
+        
+        // Improve scroll performance
+        let ticking = false;
+        function updateScrollPosition() {
+          const scrollTop = window.pageYOffset;
+          const header = document.querySelector('.header');
+          
+          if (scrollTop > 100) {
+            header.classList.add('scroll-header');
+          } else {
+            header.classList.remove('scroll-header');
+          }
+          
+          ticking = false;
+        }
+        
+        function requestTick() {
+          if (!ticking) {
+            requestAnimationFrame(updateScrollPosition);
+            ticking = true;
+          }
+        }
+        
+        window.addEventListener('scroll', requestTick, { passive: true });
+      }
+    }
+
+    // Initialize mobile enhancements
+    enhanceMobileExperience();
+    
+    // Re-run on resize
+    window.addEventListener('resize', () => {
+      enhanceMobileExperience();
     });
   
     /*==================== MENU SHOW Y HIDDEN ====================*/
     const navMenu = document.getElementById('nav-menu');
     const navToggle = document.getElementById('nav-toggle');
     const navClose = document.getElementById('nav-close');
-  
-    /*===== MENU SHOW =====*/
-    if(navToggle){
-      navToggle.addEventListener('click', () => {
+
+    /*===== ENHANCED MOBILE NAVIGATION =====*/
+    function isMobile() {
+      return window.innerWidth <= 768;
+    }
+
+    function createMobileOverlay() {
+      if (!document.querySelector('.nav__overlay')) {
+        const overlay = document.createElement('div');
+        overlay.className = 'nav__overlay';
+        document.body.appendChild(overlay);
+        return overlay;
+      }
+      return document.querySelector('.nav__overlay');
+    }
+
+    function showMobileMenu() {
+      if (isMobile()) {
+        navMenu.classList.add('show-menu');
+        document.body.classList.add('nav-open');
+        navToggle.setAttribute('aria-expanded', 'true');
+        
+        // Create and show overlay
+        const overlay = createMobileOverlay();
+        overlay.classList.add('show');
+        
+        // Remove any existing event listeners to prevent duplicates
+        overlay.removeEventListener('click', hideMobileMenu);
+        // Close menu when clicking overlay
+        overlay.addEventListener('click', hideMobileMenu);
+        
+        // Prevent body scroll
+        document.body.style.overflow = 'hidden';
+      } else {
         navMenu.classList.add('show-menu');
         navToggle.setAttribute('aria-expanded', 'true');
+      }
+    }
+
+    function hideMobileMenu() {
+      navMenu.classList.remove('show-menu');
+      document.body.classList.remove('nav-open');
+      navToggle.setAttribute('aria-expanded', 'false');
+      
+      // Hide overlay
+      const overlay = document.querySelector('.nav__overlay');
+      if (overlay) {
+        overlay.classList.remove('show');
+      }
+      
+      // Restore body scroll
+      document.body.style.overflow = '';
+    }
+
+    /*===== MENU SHOW =====*/
+    if(navToggle){
+      navToggle.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        showMobileMenu();
       });
     }
-  
+
     /*===== MENU HIDDEN =====*/
     if(navClose){
-      navClose.addEventListener('click', () => {
-        navMenu.classList.remove('show-menu');
-        navToggle.setAttribute('aria-expanded', 'false');
+      navClose.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        hideMobileMenu();
       });
     }
+
+    /*===== CLOSE MENU ON LINK CLICK (MOBILE) =====*/
+    const navLinks = document.querySelectorAll('.nav__link');
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        if (isMobile()) {
+          hideMobileMenu();
+        }
+      });
+    });
+
+    /*===== CLOSE MENU ON ESC KEY =====*/
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && navMenu.classList.contains('show-menu')) {
+        hideMobileMenu();
+      }
+    });
+
+    /*===== HANDLE WINDOW RESIZE =====*/
+    window.addEventListener('resize', () => {
+      if (!isMobile() && navMenu.classList.contains('show-menu')) {
+        hideMobileMenu();
+      }
+    });
   
     /*==================== REMOVE MENU MOBILE ====================*/
     const navLink = document.querySelectorAll('.nav__link');
