@@ -18,7 +18,7 @@
     box-shadow: 2px 0 10px rgba(0,0,0,0.3) !important;
     border-radius: 0 !important;
     transition: left var(--transition-base) var(--transition-smooth) !important;
-    z-index: var(--z-modal) !important;
+    z-index: calc(var(--z-modal) + 1) !important;
     overflow-y: auto !important;
   }
 
@@ -31,6 +31,8 @@
     flex-direction: column !important;
     gap: var(--space-lg) !important;
     grid-template-columns: none !important;
+    z-index: calc(var(--z-modal) + 2) !important;
+    position: relative !important;
   }
 
   .nav__link {
@@ -44,6 +46,9 @@
     min-height: 48px !important;
     transition: all var(--transition-base) ease !important;
     background: transparent !important;
+    pointer-events: auto !important;
+    z-index: calc(var(--z-modal) + 2) !important;
+    position: relative !important;
   }
 
   .nav__link:hover {
@@ -115,15 +120,17 @@
     width: 100% !important;
     height: 100% !important;
     background: rgba(0, 0, 0, 0.5) !important;
-    z-index: calc(var(--z-modal) - 1) !important;
+    z-index: calc(var(--z-modal) - 2) !important;
     opacity: 0 !important;
     visibility: hidden !important;
     transition: all var(--transition-base) ease !important;
+    pointer-events: none !important;
   }
 
   .nav__overlay.show {
     opacity: 1 !important;
     visibility: visible !important;
+    pointer-events: auto !important;
   }
 }
 

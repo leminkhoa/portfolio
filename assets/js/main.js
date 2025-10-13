@@ -144,6 +144,8 @@
         const overlay = createMobileOverlay();
         overlay.classList.add('show');
         
+        // Remove any existing event listeners to prevent duplicates
+        overlay.removeEventListener('click', hideMobileMenu);
         // Close menu when clicking overlay
         overlay.addEventListener('click', hideMobileMenu);
         
